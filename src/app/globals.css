@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 18% 95%;
+    --foreground: 228 14% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 228 14% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 228 14% 12%;
+    --primary: 201 96% 37%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 90%;
+    --secondary-foreground: 228 14% 12%;
+    --muted: 220 14% 90%;
+    --muted-foreground: 220 10% 46%;
+    --accent: 220 14% 90%;
+    --accent-foreground: 228 14% 12%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 201 96% 37%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 228 15% 9%;
+    --foreground: 220 14% 91%;
+    --card: 228 15% 13%;
+    --card-foreground: 220 14% 91%;
+    --popover: 228 15% 13%;
+    --popover-foreground: 220 14% 91%;
+    --primary: 199 89% 64%;
+    --primary-foreground: 228 15% 9%;
+    --secondary: 228 15% 18%;
+    --secondary-foreground: 220 14% 91%;
+    --muted: 228 15% 18%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 228 15% 18%;
+    --accent-foreground: 220 14% 91%;
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 228 15% 20%;
+    --input: 228 15% 20%;
+    --ring: 199 89% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    direction: rtl;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans Arabic', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Noto Kufi Arabic', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Noto Kufi Arabic', sans-serif;
+  }
+  .font-body {
+    font-family: 'Noto Sans Arabic', sans-serif;
+  }
+  .font-price {
+    font-family: 'Space Grotesk', sans-serif;
+    direction: ltr;
+    unicode-bidi: embed;
+  }
+  .dot-grid-bg {
+    background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* FAB pulse animation */
+@keyframes fab-pulse {
+  0%, 100% { box-shadow: 0 4px 24px rgba(2, 119, 189, 0.35), 0 0 0 0 rgba(2, 119, 189, 0.4); }
+  50% { box-shadow: 0 4px 24px rgba(2, 119, 189, 0.35), 0 0 0 12px rgba(2, 119, 189, 0); }
+}
+@keyframes fab-pulse-dark {
+  0%, 100% { box-shadow: 0 4px 24px rgba(79, 195, 247, 0.25), 0 0 0 0 rgba(79, 195, 247, 0.3); }
+  50% { box-shadow: 0 4px 24px rgba(79, 195, 247, 0.25), 0 0 0 12px rgba(79, 195, 247, 0); }
+}
+.fab-pulse { animation: fab-pulse 3s infinite; }
+.dark .fab-pulse { animation: fab-pulse-dark 3s infinite; }
+
+/* Card entrance */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.4s ease-out forwards; }
+
+/* Slide up */
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.animate-slide-up { animation: slide-up 0.38s cubic-bezier(0.34, 1.4, 0.64, 1) forwards; }
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to { background-position: 400px 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--secondary)) 50%, hsl(var(--muted)) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* Heart pop */
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.45); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+.animate-heart-pop { animation: heart-pop 0.35s ease-out; }
+
+/* Spin slow for refresh */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 0.75s linear infinite; }
